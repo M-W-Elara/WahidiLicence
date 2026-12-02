@@ -1,6 +1,7 @@
 using System.IO;
 using System.Drawing.Text;
 using System.Net.NetworkInformation;
+using Microsoft.VisualBasic;
 
 namespace WahidiLicence
 {
@@ -9,6 +10,10 @@ namespace WahidiLicence
 
         private string supportType = "";
         private string licenseTransactionOutput = "LicenseTransactionOutput.txt";
+        private string licenseConfigFile = "LicenseConfig.txt";
+
+        private decimal licenseCostPerUser;
+        private decimal taxRate;
 
         private const int LISTBOX = 1;
         private const int FILE = 2;
@@ -66,8 +71,12 @@ namespace WahidiLicence
                 LicenseAgreement1 license = new LicenseAgreement1(
                     txtCompanyName.Text.Trim(),
                     numberOfUsers,
-                    100m,
+                    licenseCostPerUser,
                     supportType);
+
+                license.TaxRate = taxRate;
+                license.CalculateTotalCost();
+
                 // Output transaction header with date and time
 
                 outputMsg("************** Transaction Output at "
@@ -145,6 +154,70 @@ namespace WahidiLicence
         private void Form1_Load(object sender, EventArgs e)
         {
             rdoNoSupport.Checked = true;
+
+            StreamReader sr;
+            bool fileExists = false;
+            int numTries = 0;
+            const int MAX_TRIES = 3;
+
+            do
+            {
+                try
+                {
+                    numTries++;
+
+                    sr = File.OpenText(licenseConfigFile);
+
+                    fileExists = true;
+
+                    string temp = sr.ReadLine();
+                    licenseCostPerUser = decimal.Parse(temp);
+
+                    temp = sr.ReadLine();
+                    taxRate = decimal.Parse(temp);
+
+                    sr.Close();
+                }
+                catch (FileNotFoundException ex)
+                {
+                    if (numTries <= MAX_TRIES)
+                    {
+                        MessageBox.Show("The configuration file "
+                            + licenseConfigFile
+                            + " was not found. Please ensure the file exists in the application directory. Attempt "
+                            + numTries + " of " + MAX_TRIES
+                            + "\nThe message was " + ex.Message,
+                            "File Not Found",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+
+                        openFileDialog1.InitialDirectory =
+                            Directory.GetCurrentDirectory();
+
+                        openFileDialog1.Filter =
+                            "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+
+                        if (openFileDialog1.ShowDialog() == DialogResult.OK)
+                        {
+                            licenseConfigFile = openFileDialog1.FileName;
+                        }
+                        else
+                        {
+                            licenseCostPerUser = 100m;
+                            taxRate = 0.10m;
+                            fileExists = true;
+                        }
+                    }
+                    else
+                    {
+                        licenseCostPerUser = 100m;
+                        taxRate = 0.10m;
+
+                        fileExists = true;
+                    }
+                }
+
+            } while (!fileExists);
         }
         private void grpSupport_Enter(object sender, EventArgs e)
         {

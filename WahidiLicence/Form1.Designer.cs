@@ -41,6 +41,7 @@
             rdoPremiumSupport = new RadioButton();
             rdoStandardSupport = new RadioButton();
             rdoNoSupport = new RadioButton();
+            openFileDialog1 = new OpenFileDialog();
             grpSupport.SuspendLayout();
             SuspendLayout();
             // 
@@ -181,6 +182,10 @@
             rdoNoSupport.UseVisualStyleBackColor = true;
             rdoNoSupport.CheckedChanged += radioButton1_CheckedChanged;
             // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -220,5 +225,6 @@
         private RadioButton rdoPremiumSupport;
         private RadioButton rdoStandardSupport;
         private RadioButton rdoNoSupport;
+        private OpenFileDialog openFileDialog1;
     }
 }
