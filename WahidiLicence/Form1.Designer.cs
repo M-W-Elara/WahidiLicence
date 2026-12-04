@@ -42,7 +42,11 @@
             rdoStandardSupport = new RadioButton();
             rdoNoSupport = new RadioButton();
             openFileDialog1 = new OpenFileDialog();
+            menuStrip1 = new MenuStrip();
+            transactionsToolStripMenuItem = new ToolStripMenuItem();
+            displayTransactionsToolStripMenuItem = new ToolStripMenuItem();
             grpSupport.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // frmLicenseAgreement
@@ -186,6 +190,29 @@
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { transactionsToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 10;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // transactionsToolStripMenuItem
+            // 
+            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsToolStripMenuItem });
+            transactionsToolStripMenuItem.Name = "transactionsToolStripMenuItem";
+            transactionsToolStripMenuItem.Size = new Size(85, 20);
+            transactionsToolStripMenuItem.Text = "Transactions";
+            transactionsToolStripMenuItem.Click += transactionsToolStripMenuItem_Click;
+            // 
+            // displayTransactionsToolStripMenuItem
+            // 
+            displayTransactionsToolStripMenuItem.Name = "displayTransactionsToolStripMenuItem";
+            displayTransactionsToolStripMenuItem.Size = new Size(181, 22);
+            displayTransactionsToolStripMenuItem.Text = "Display Transactions";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -201,11 +228,15 @@
             Controls.Add(lblUsers);
             Controls.Add(lblCompany);
             Controls.Add(frmLicenseAgreement);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Mahnaaz (Elara) Wahidi";
             Load += Form1_Load;
             grpSupport.ResumeLayout(false);
             grpSupport.PerformLayout();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -226,5 +257,8 @@
         private RadioButton rdoStandardSupport;
         private RadioButton rdoNoSupport;
         private OpenFileDialog openFileDialog1;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem transactionsToolStripMenuItem;
+        private ToolStripMenuItem displayTransactionsToolStripMenuItem;
     }
 }

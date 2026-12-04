@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <None Update="LicenseConfig.txt">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 

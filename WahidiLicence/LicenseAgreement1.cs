@@ -21,20 +21,26 @@ namespace WahidiLicence
         public decimal TotalCost { get; set; }
 
         public string SupportType { get; set; } = "";
-        public void SetSupportType(string supportType)
+        public void SetSupportType(string supportType,
+    decimal noSupportCostPerUser,
+    decimal standardSupportCostPerUser,
+    decimal premiumSupportCostPerUser)
         {
             switch (supportType)
             {
                 case NO_SUPPORT_TYPE:
                     SupportType = NO_SUPPORT_TYPE;
+                    LicenseCostPerUser = noSupportCostPerUser;
                     break;
 
                 case STANDARD_SUPPORT_TYPE:
                     SupportType = STANDARD_SUPPORT_TYPE;
+                    LicenseCostPerUser = standardSupportCostPerUser;
                     break;
 
                 case PREMIUM_SUPPORT_TYPE:
                     SupportType = PREMIUM_SUPPORT_TYPE;
+                    LicenseCostPerUser = premiumSupportCostPerUser;
                     break;
             }
         }
@@ -51,20 +57,24 @@ namespace WahidiLicence
             TotalCost = 0m;
         }
 
-        
-  
-        public LicenseAgreement1(string companyName, int numberOfUsers, decimal licenseCostPerUser, string supportType)
+
+
+        public LicenseAgreement1(string companyName, int numberOfUsers,
+    string supportType, decimal noSupportCostPerUser,
+    decimal standardSupportCostPerUser, decimal premiumSupportCostPerUser)
         {
             CompanyName = companyName;
             NumberOfUsers = numberOfUsers;
-            LicenseCostPerUser = licenseCostPerUser;
+            LicenseCostPerUser = noSupportCostPerUser;
             SubTotal = 0m;
             TaxRate = 0.10m;
             TaxAmount = 0m;
 
             TotalCost = 0m;
 
-            SetSupportType(supportType);
+            SetSupportType(supportType, noSupportCostPerUser, standardSupportCostPerUser, premiumSupportCostPerUser);
+            
+
             CalculateTotalCost();
         }
         public void CalculateSubTotal()

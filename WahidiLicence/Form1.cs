@@ -12,7 +12,9 @@ namespace WahidiLicence
         private string licenseTransactionOutput = "LicenseTransactionOutput.txt";
         private string licenseConfigFile = "LicenseConfig.txt";
 
-        private decimal licenseCostPerUser;
+        private decimal noSupportCostPerUser;
+        private decimal standardSupportCostPerUser;
+        private decimal premiumSupportCostPerUser;
         private decimal taxRate;
 
         private const int LISTBOX = 1;
@@ -71,8 +73,10 @@ namespace WahidiLicence
                 LicenseAgreement1 license = new LicenseAgreement1(
                     txtCompanyName.Text.Trim(),
                     numberOfUsers,
-                    licenseCostPerUser,
-                    supportType);
+                    supportType,
+                    noSupportCostPerUser,
+                    standardSupportCostPerUser,
+                    premiumSupportCostPerUser);
 
                 license.TaxRate = taxRate;
                 license.CalculateTotalCost();
@@ -93,7 +97,7 @@ namespace WahidiLicence
 
             else
             {
-                lstOutput.Items.Add("Please enter a valid whole number of users.");
+                outputMsg("Please enter a valid whole number of users.", LISTBOX);
 
             }
         }
@@ -121,7 +125,7 @@ namespace WahidiLicence
             }
 
         }
-                
+
 
 
         private void txtCompanyName_Enter(object sender, EventArgs e)
@@ -171,10 +175,16 @@ namespace WahidiLicence
                     fileExists = true;
 
                     string temp = sr.ReadLine();
-                    licenseCostPerUser = decimal.Parse(temp);
+                    noSupportCostPerUser = decimal.Parse(temp);
 
                     temp = sr.ReadLine();
-                    taxRate = decimal.Parse(temp);
+                    standardSupportCostPerUser = decimal.Parse(temp);
+
+                    temp = sr.ReadLine();
+                    premiumSupportCostPerUser = decimal.Parse(temp);
+
+                    temp = sr.ReadLine();
+                    taxRate = decimal.Parse(temp); ;
 
                     sr.Close();
                 }
@@ -203,14 +213,21 @@ namespace WahidiLicence
                         }
                         else
                         {
-                            licenseCostPerUser = 100m;
+                            noSupportCostPerUser = 100m;
+                            standardSupportCostPerUser = 110m;
+                            premiumSupportCostPerUser = 200m;
+
                             taxRate = 0.10m;
+
                             fileExists = true;
                         }
                     }
                     else
                     {
-                        licenseCostPerUser = 100m;
+                        noSupportCostPerUser = 100m;
+                        standardSupportCostPerUser = 110m;
+                        premiumSupportCostPerUser = 200m;
+
                         taxRate = 0.10m;
 
                         fileExists = true;
@@ -237,6 +254,47 @@ namespace WahidiLicence
             if (rdoPremiumSupport.Checked)
             {
                 supportType = LicenseAgreement1.PREMIUM_SUPPORT_TYPE;
+            }
+        }
+
+        private void transactionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            lstOutput.Items.Clear();
+
+            const int MAX_LINES = 1000;
+            string[] logLines = new string[MAX_LINES];
+            int numLines = 0;
+
+            if (!File.Exists(licenseTransactionOutput))
+            {
+                outputMsg("No transaction records found.", LISTBOX);
+                return;
+            }
+
+            StreamReader sr = File.OpenText(licenseTransactionOutput);
+
+            while (!sr.EndOfStream)
+            {
+                logLines[numLines] = sr.ReadLine();
+
+                numLines++;
+            }
+            sr.Close();
+
+            int begtrans = 2;
+            int endtrans = 7;
+
+
+            for (int i = 0; i < numLines; i++)
+            {
+                if (logLines[i].Contains("Support Type: " + supportType))
+                {
+                    for (int j = i - begtrans; j <= i + endtrans; j++)
+                    {
+                        outputMsg(logLines[j], LISTBOX);
+                    }
+                    i = i + endtrans;
+                }
             }
         }
     }
