@@ -1,0 +1,30 @@
+************** Transaction Output at 12/9/2026 12:08:04 PM****************
+Company Name: kjhjkjkh
+Support Type: No Support
+Number of Users: 5
+License Cost Per User: $100.00
+Sub Total:$500.00 
+Tax Rate:5%
+Tax Amount: $25.00
+Total Cost: $525.00
+****************************************
+************** Transaction Output at 12/9/2026 12:08:07 PM****************
+Company Name: kjhjkjkh
+Support Type: Standard Support
+Number of Users: 5
+License Cost Per User: $110.00
+Sub Total:$550.00 
+Tax Rate:5%
+Tax Amount: $27.50
+Total Cost: $577.50
+****************************************
+************** Transaction Output at 12/9/2026 12:08:09 PM****************
+Company Name: kjhjkjkh
+Support Type: Premium Support
+Number of Users: 5
+License Cost Per User: $200.00
+Sub Total:$1,000.00 
+Tax Rate:5%
+Tax Amount: $50.00
+Total Cost: $1,050.00
+****************************************

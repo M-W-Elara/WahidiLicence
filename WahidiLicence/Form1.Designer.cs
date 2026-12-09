@@ -44,7 +44,6 @@
             openFileDialog1 = new OpenFileDialog();
             menuStrip1 = new MenuStrip();
             transactionsToolStripMenuItem = new ToolStripMenuItem();
-            displayTransactionsToolStripMenuItem = new ToolStripMenuItem();
             grpSupport.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -201,17 +200,10 @@
             // 
             // transactionsToolStripMenuItem
             // 
-            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsToolStripMenuItem });
             transactionsToolStripMenuItem.Name = "transactionsToolStripMenuItem";
-            transactionsToolStripMenuItem.Size = new Size(85, 20);
+            transactionsToolStripMenuItem.Size = new Size(84, 20);
             transactionsToolStripMenuItem.Text = "Transactions";
             transactionsToolStripMenuItem.Click += transactionsToolStripMenuItem_Click;
-            // 
-            // displayTransactionsToolStripMenuItem
-            // 
-            displayTransactionsToolStripMenuItem.Name = "displayTransactionsToolStripMenuItem";
-            displayTransactionsToolStripMenuItem.Size = new Size(181, 22);
-            displayTransactionsToolStripMenuItem.Text = "Display Transactions";
             // 
             // Form1
             // 
@@ -259,6 +251,5 @@
         private OpenFileDialog openFileDialog1;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem transactionsToolStripMenuItem;
-        private ToolStripMenuItem displayTransactionsToolStripMenuItem;
     }
 }

@@ -297,6 +297,11 @@ namespace WahidiLicence
                 }
             }
         }
+
+        private void displayTransactionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 
 }
